@@ -6,7 +6,6 @@ def pyramid_pattern(num):
             print(" ", end=" ")
         for j in range (2*i - 1):
             print("*", end=" ")
-        str+=2
         print()
 
 try:
