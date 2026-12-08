@@ -23,7 +23,21 @@ void diamondPattern(int num) {
   }
 }
 
-void main(){
+void diamondPatternOptimized(int num) {
+  for (int ii = 1; ii < num * 2; ii++) {
+    int rangeValue = 1;
+    if (ii > num) {
+      rangeValue = ii - num;
+    } else {
+      rangeValue = num - ii;
+    }
+    for (int jj = 0; jj < rangeValue; jj++) stdout.write("  ");
+    for (int kk = 0; kk < (2 * (num - rangeValue) - 1); kk++) stdout.write("* ");
+    stdout.writeln();
+  }
+}
+
+void main() {
   try {
     while (true) {
       stdout.write("Enter number between 1 to 20 : ");
@@ -32,7 +46,8 @@ void main(){
       if (num <= 0 || num > 20) {
         print("Enter a value between 1 to 20");
       } else {
-        diamondPattern(num);
+        // diamondPattern(num);
+        diamondPatternOptimized(num);
       }
 
       stdout.write("Do you want to continue the program (y/n) : ");
@@ -49,4 +64,3 @@ void main(){
     print("Exception caught : $e");
   }
 }
-
