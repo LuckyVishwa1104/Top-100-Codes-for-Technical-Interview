@@ -1,3 +1,9 @@
+# pyhton program to print butterfly star pattern
+
+def star(rng):
+    for i in range(rng):
+        print("*", end=" ")
+
 def butterfly_pattern(num):
     rng = 0
     for i in range(1,num*2):
@@ -5,14 +11,10 @@ def butterfly_pattern(num):
             rng = i
         else:
             rng = num*2 - i
-        for j in range(rng):
-            print("*", end=" ")
-
+        star(rng)
         for l in range (2*(num - rng)):
             print(" ", end=" ")
-
-        for k in range(rng):
-            print("*", end=" ")
+        star(rng)
         print()
 
 try:
